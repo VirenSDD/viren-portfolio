@@ -1,0 +1,61 @@
+---
+/** Sección numerada al estilo de la guía: filete superior, número en mono y título en Fraunces. */
+interface Props {
+  id: string;
+  number: string;
+  title: string;
+}
+
+const { id, number, title } = Astro.props;
+---
+
+<section class="section container" id={id} aria-labelledby={`${id}-title`}>
+  <header class="head">
+    <span class="mono number" aria-hidden="true">{number}</span>
+    <h2 id={`${id}-title`}>{title}</h2>
+  </header>
+  <div class="body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+    gap: 1.5rem 3rem;
+    padding-block: 1.25rem var(--space-section);
+    border-top: 2px solid var(--text);
+    scroll-margin-top: 1rem;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .number {
+    color: var(--text-muted);
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .body {
+    min-width: 0;
+  }
+
+  @media (max-width: 52rem) {
+    .section {
+      grid-template-columns: 1fr;
+    }
+
+    .head {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 1rem;
+    }
+  }
+</style>

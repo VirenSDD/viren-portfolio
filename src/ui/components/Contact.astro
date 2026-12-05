@@ -1,0 +1,57 @@
+---
+import type { PortfolioView } from '@application/get-portfolio';
+import type { Dictionary } from '@infrastructure/i18n/ui';
+import Section from './Section.astro';
+
+interface Props {
+  view: PortfolioView;
+  t: Dictionary;
+}
+
+const { view, t } = Astro.props;
+---
+
+<Section id="contact" number="06" title={t['contact.title']}>
+  <div class="contact">
+    <p class="text">{t['contact.text']}</p>
+    <ul class="links">
+      {
+        view.contact.links.map((link) => (
+          <li>
+            <a href={link.url} rel="me noopener">
+              {link.label} ↗
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .text {
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+  }
+
+  .links a {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 0.9rem + 3.4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--brand);
+    text-decoration-color: var(--accent);
+  }
+</style>

@@ -1,0 +1,98 @@
+import type { Locale } from '@domain/locale';
+
+/** Textos fijos de la interfaz. El tipo obliga a que ambos idiomas tengan las mismas claves. */
+const es = {
+  'meta.description':
+    'Viren Dhanwani, ingeniero de software. Backend con Python, TypeScript y Domain-Driven Design.',
+  'nav.label': 'Secciones',
+  'nav.skip': 'Saltar al contenido',
+  'nav.home': 'inicio',
+  'nav.about': 'Sobre mí',
+  'nav.experience': 'Experiencia',
+  'nav.articles': 'Artículos',
+  'nav.projects': 'Proyectos',
+  'nav.education': 'Formación',
+  'nav.contact': 'Contacto',
+  'lang.switch': 'English',
+  'lang.switchLabel': 'Read in English',
+  'hero.greeting': 'Hola, soy',
+  'hero.yearsValue': (n: number) => `${n}+`,
+  'hero.years': (n: number) => `${n}+ ${n === 1 ? 'año' : 'años'} de experiencia`,
+  'hero.lead': (n: number) =>
+    `${n}+ ${n === 1 ? 'año' : 'años'} construyendo servicios backend y productos completos con Python, TypeScript y Domain-Driven Design.`,
+  'hero.now': 'Ahora',
+  'hero.studying': 'Estudiando',
+  'hero.based': 'Base',
+  'hero.cta': 'Escríbeme',
+  'hero.cv': 'Ver experiencia',
+  'about.title': 'Sobre mí',
+  'experience.title': 'Experiencia',
+  'experience.current': 'Actual',
+  'skills.title': 'Tecnologías',
+  'articles.title': 'Artículos',
+  'articles.intro': 'Lo que escribo en el blog de Acid Tango.',
+  'articles.inEnglish': 'En inglés',
+  'articles.read': 'Leer artículo',
+  'projects.title': 'Proyectos',
+  'projects.thesis': 'Trabajo de Fin de Grado',
+  'projects.thesisAdvisors': 'Tutores',
+  'projects.thesisRead': 'Leer en RIULL',
+  'projects.thesisParts': 'El código, en tres piezas',
+  'projects.other': 'Proyectos personales',
+  'education.title': 'Formación',
+  'education.ongoing': 'En curso',
+  'contact.title': 'Contacto',
+  'contact.text': '¿Tienes un proyecto o una oferta? Escríbeme por LinkedIn y hablamos.',
+  'footer.built': 'Hecho a mano con Astro',
+} as const;
+
+type Dictionary = { readonly [K in keyof typeof es]: (typeof es)[K] extends (n: number) => string ? (n: number) => string : string };
+
+const en: Dictionary = {
+  'meta.description': 'Viren Dhanwani, software engineer. Backend with Python, TypeScript and Domain-Driven Design.',
+  'nav.label': 'Sections',
+  'nav.skip': 'Skip to content',
+  'nav.home': 'home',
+  'nav.about': 'About',
+  'nav.experience': 'Experience',
+  'nav.articles': 'Articles',
+  'nav.projects': 'Projects',
+  'nav.education': 'Education',
+  'nav.contact': 'Contact',
+  'lang.switch': 'Español',
+  'lang.switchLabel': 'Leer en español',
+  'hero.greeting': "Hi, I'm",
+  'hero.yearsValue': (n: number) => `${n}+`,
+  'hero.years': (n: number) => `${n}+ ${n === 1 ? 'year' : 'years'} of experience`,
+  'hero.lead': (n: number) =>
+    `${n}+ ${n === 1 ? 'year' : 'years'} building backend services and full products with Python, TypeScript and Domain-Driven Design.`,
+  'hero.now': 'Now',
+  'hero.studying': 'Studying',
+  'hero.based': 'Based in',
+  'hero.cta': 'Get in touch',
+  'hero.cv': 'See experience',
+  'about.title': 'About',
+  'experience.title': 'Experience',
+  'experience.current': 'Current',
+  'skills.title': 'Technologies',
+  'articles.title': 'Articles',
+  'articles.intro': 'What I write on the Acid Tango blog.',
+  'articles.inEnglish': 'In English',
+  'articles.read': 'Read article',
+  'projects.title': 'Projects',
+  'projects.thesis': "Bachelor's thesis",
+  'projects.thesisAdvisors': 'Advisors',
+  'projects.thesisRead': 'Read on RIULL',
+  'projects.thesisParts': 'The code, in three parts',
+  'projects.other': 'Side projects',
+  'education.title': 'Education',
+  'education.ongoing': 'Ongoing',
+  'contact.title': 'Contact',
+  'contact.text': 'Have a project or an opening? Message me on LinkedIn and let’s talk.',
+  'footer.built': 'Handmade with Astro',
+};
+
+const dictionaries: Record<Locale, Dictionary> = { es, en };
+
+export const useTranslations = (locale: Locale): Dictionary => dictionaries[locale];
+export type { Dictionary };

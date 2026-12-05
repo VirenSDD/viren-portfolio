@@ -1,0 +1,28 @@
+---
+/** Logotipo D · Bloque sólido. Toma el color del texto (currentColor). */
+interface Props {
+  width?: number;
+  class?: string;
+}
+const { width = 96, class: className } = Astro.props;
+const height = Math.round((width * 172) / 590);
+---
+
+<svg
+  class={className}
+  width={width}
+  height={height}
+  viewBox="0 0 590 172"
+  fill="currentColor"
+  role="img"
+  aria-label="VIREN"
+>
+  <g transform="rotate(-3 70 90)"><path d="M4 24H52L72 96L92 24H140L96 160H48Z"></path></g>
+  <g transform="rotate(2 176 90)"><path d="M152 0H200V28H152ZM152 40H200V160H152Z"></path></g>
+  <g transform="rotate(-2 278 100)"
+    ><path fill-rule="evenodd" d="M216 40H332V112H314L344 160H294L268 114H262V160H216ZM262 72H290V88H262Z"
+    ></path></g
+  >
+  <g transform="rotate(2 396 100)"><path d="M352 40H440V72H398V86H432V114H398V128H440V160H352Z"></path></g>
+  <g transform="rotate(-1 512 100)"><path d="M452 40H494L530 100V40H572V160H530L494 100V160H452Z"></path></g>
+</svg>

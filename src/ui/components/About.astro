@@ -1,0 +1,37 @@
+---
+import type { PortfolioView } from '@application/get-portfolio';
+import type { Dictionary } from '@infrastructure/i18n/ui';
+import Section from './Section.astro';
+
+interface Props {
+  view: PortfolioView;
+  t: Dictionary;
+}
+
+const { view, t } = Astro.props;
+---
+
+<Section id="about" number="01" title={t['about.title']}>
+  <div class="about">
+    {view.profile.summary.map((paragraph, i) => <p class:list={{ first: i === 0 }}>{paragraph}</p>)}
+  </div>
+</Section>
+
+<style>
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 44rem;
+  }
+
+  .first {
+    font-family: var(--font-display);
+    font-size: clamp(1.3125rem, 1.1rem + 1vw, 1.6875rem);
+    line-height: 1.35;
+  }
+
+  p:not(.first) {
+    color: var(--text-muted);
+  }
+</style>

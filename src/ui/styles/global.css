@@ -1,0 +1,189 @@
+/* Tokens de la guía de marca VIREN v1 (D · Burdeos · Editorial).
+   Las variables --font-display, --font-body y --font-mono las define Astro (<Font />). */
+
+:root {
+  --burdeos-900: #720122;
+  --burdeos-700: #b0023a;
+  --burdeos-500: #e22251;
+  --burdeos-400: #ff6177;
+  --burdeos-200: #ffbabe;
+  --burdeos-50: #feeff0;
+  --burdeos-950: #3a1a1d;
+
+  --bg: #fbf8f8;
+  --surface: #ffffff;
+  --surface-accent: var(--burdeos-50);
+  --text: #141012;
+  --text-muted: #4a4145;
+  --border: #e6dee0;
+  --brand: var(--burdeos-900);
+  --accent: var(--burdeos-700);
+  --on-accent: #ffffff;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.6875rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.125rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2.2vw, 2.625rem);
+  --text-hero: clamp(2.75rem, 1.6rem + 5.6vw, 5.5rem);
+
+  --space-section: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --max: 72rem;
+  --radius: 0.5rem;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0d0e;
+    --surface: #1a1618;
+    --surface-accent: var(--burdeos-950);
+    --text: #f3eeee;
+    --text-muted: #b8adb1;
+    --border: #2e2629;
+    --brand: var(--burdeos-400);
+    --accent: var(--burdeos-400);
+    --on-accent: #0f0d0e;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-muted: var(--text);
+    --brand: var(--burdeos-900);
+    --accent: var(--burdeos-900);
+    --border: #141012;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --brand: var(--burdeos-200);
+    --accent: var(--burdeos-200);
+    --border: #f3eeee;
+  }
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--text-base) / 1.6 var(--font-body);
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--bg);
+}
+
+/* Utilidades compartidas */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stack {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}

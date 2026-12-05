@@ -1,0 +1,89 @@
+---
+import type { PortfolioView } from '@application/get-portfolio';
+import type { Dictionary } from '@infrastructure/i18n/ui';
+import Section from './Section.astro';
+
+interface Props {
+  view: PortfolioView;
+  t: Dictionary;
+}
+
+const { view, t } = Astro.props;
+---
+
+<Section id="education" number="05" title={t['education.title']}>
+  <ol class="list">
+    {
+      view.education.map((item) => (
+        <li>
+          <p class="mono period">
+            {item.period}
+            {item.isOngoing && <span class="badge">{t['education.ongoing']}</span>}
+          </p>
+          <div>
+            <h3>{item.degree}</h3>
+            <p class="institution">{item.institution}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
+
+<style>
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .period {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    padding-top: 0.3rem;
+  }
+
+  .badge {
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--surface-accent);
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+  }
+
+  .institution {
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 40rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+
+    .period {
+      flex-direction: row;
+      align-items: center;
+      padding-top: 0;
+    }
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+import type { PortfolioView } from '@application/get-portfolio';
+import type { Dictionary } from '@infrastructure/i18n/ui';
+import Section from './Section.astro';
+
+interface Props {
+  view: PortfolioView;
+  t: Dictionary;
+}
+
+const { view, t } = Astro.props;
+---
+
+<Section id="articles" number="03" title={t['articles.title']}>
+  <p class="intro">{t['articles.intro']}</p>
+  <ol class="articles">
+    {
+      view.articles.map((article) => (
+        <li>
+          <p class="mono meta">
+            {article.date} · {article.publishedIn}
+            {article.isInOtherLanguage && <span class="badge">{t['articles.inEnglish']}</span>}
+          </p>
+          <h3 lang={article.lang}>
+            <a href={article.url} rel="noopener">
+              {article.title}
+            </a>
+          </h3>
+          <p class="summary">{article.summary}</p>
+          <p class="links">
+            <a href={article.url} rel="noopener" aria-label={`${t['articles.read']}: ${article.title}`}>
+              {t['articles.read']} ↗
+            </a>
+            {article.links.map((link) => (
+              <a href={link.url} rel="noopener">
+                {link.label} ↗
+              </a>
+            ))}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
+
+<style>
+  .intro {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .articles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+  }
+
+  .badge {
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--surface-accent);
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+    max-width: 42rem;
+  }
+
+  h3 a {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+  }
+
+  h3 a:hover {
+    color: var(--accent);
+  }
+
+  .summary {
+    max-width: 42rem;
+    color: var(--text-muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,171 @@
+---
+import type { PortfolioView } from '@application/get-portfolio';
+import type { Dictionary } from '@infrastructure/i18n/ui';
+
+interface Props {
+  view: PortfolioView;
+  t: Dictionary;
+}
+
+const { view, t } = Astro.props;
+const { profile } = view;
+const currentJob = view.jobs.find((job) => job.isCurrent);
+const ongoing = view.education.find((item) => item.isOngoing);
+---
+
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="intro">
+    <p class="eyebrow">{t['hero.greeting']} <span class="name">{profile.name}</span></p>
+    <h1 id="hero-title">{profile.role}</h1>
+    <p class="lead">{t['hero.lead'](profile.yearsOfExperience)}</p>
+    <div class="actions">
+      <a class="button" href="#contact">{t['hero.cta']}</a>
+      <a class="link" href="#experience">{t['hero.cv']} ↓</a>
+    </div>
+  </div>
+
+  <dl class="facts">
+    <div>
+      <dt>{t['hero.years'](profile.yearsOfExperience)}</dt>
+      <dd class="big">{t['hero.yearsValue'](profile.yearsOfExperience)}</dd>
+    </div>
+    {
+      currentJob && (
+        <div>
+          <dt>{t['hero.now']}</dt>
+          <dd>
+            {currentJob.role} · {currentJob.company}
+          </dd>
+        </div>
+      )
+    }
+    {
+      ongoing && (
+        <div>
+          <dt>{t['hero.studying']}</dt>
+          <dd>{ongoing.degree}</dd>
+        </div>
+      )
+    }
+    <div>
+      <dt>{t['hero.based']}</dt>
+      <dd>{profile.location}</dd>
+    </div>
+  </dl>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+    gap: 3rem 4rem;
+    align-items: end;
+    padding-block: clamp(3.5rem, 2rem + 8vw, 8rem) var(--space-section);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .name {
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .lead {
+    max-width: 38rem;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    background: var(--brand);
+  }
+
+  .link {
+    font-weight: 600;
+  }
+
+  .facts {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 2px solid var(--text);
+  }
+
+  .facts div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .big {
+    order: -1;
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--brand);
+  }
+
+  @media (max-width: 52rem) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.5rem;
+    }
+
+    .facts div:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

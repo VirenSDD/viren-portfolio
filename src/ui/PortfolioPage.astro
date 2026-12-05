@@ -1,0 +1,41 @@
+---
+import type { Locale } from '@domain/locale';
+import { getPortfolio } from '@application/get-portfolio';
+import { StaticPortfolioRepository } from '@infrastructure/content/static-portfolio-repository';
+import { useTranslations } from '@infrastructure/i18n/ui';
+import Base from './layouts/Base.astro';
+import Header from './components/Header.astro';
+import Hero from './components/Hero.astro';
+import About from './components/About.astro';
+import Experience from './components/Experience.astro';
+import Articles from './components/Articles.astro';
+import Projects from './components/Projects.astro';
+import Education from './components/Education.astro';
+import Contact from './components/Contact.astro';
+import Footer from './components/Footer.astro';
+
+/** Raíz de composición: aquí se elige el adaptador y se ejecuta el caso de uso. */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const view = getPortfolio(new StaticPortfolioRepository(), locale);
+const t = useTranslations(locale);
+const title = `${view.profile.name} Dhanwani · ${view.profile.role}`;
+---
+
+<Base locale={locale} title={title} description={t['meta.description']}>
+  <a class="skip-link" href="#main">{t['nav.skip']}</a>
+  <Header locale={locale} t={t} />
+  <main id="main">
+    <Hero view={view} t={t} />
+    <About view={view} t={t} />
+    <Experience view={view} t={t} />
+    <Articles view={view} t={t} />
+    <Projects view={view} t={t} />
+    <Education view={view} t={t} />
+    <Contact view={view} t={t} />
+  </main>
+  <Footer view={view} t={t} />
+</Base>
