@@ -7,9 +7,14 @@ Portfolio personal de Viren Dhanwani. Sitio estático en español (`/`) e inglé
 - [mise](https://mise.jdx.dev) (fija Node 22 con `.mise.toml`). Sin mise, cualquier Node 22 LTS vale.
 
 ```bash
-mise install          # instala la versión de Node del proyecto
+mise install                          # instala la versión de Node del proyecto
 npm install
+npx playwright install chromium       # navegador para los tests E2E
 ```
+
+### Devcontainer
+
+También puedes abrir el proyecto en un contenedor con todo listo (Node 22, dependencias, Chromium para Playwright y extensiones de VS Code): en VS Code, *Dev Containers: Reopen in Container*. La configuración está en `.devcontainer/devcontainer.json`. Dentro del contenedor, arranca el servidor con `npm run dev -- --host` para que el puerto 4321 llegue a tu navegador.
 
 ## Scripts
 
@@ -17,6 +22,7 @@ npm install
 | ----------------- | --------------------------------------------- |
 | `npm run dev`     | Servidor local en http://localhost:4321       |
 | `npm test`        | Tests de dominio y aplicación (Vitest)        |
+| `npm run test:e2e` | Tests E2E en navegador, escritorio y móvil (Playwright) |
 | `npm run check`   | Comprobación de tipos de todo el proyecto     |
 | `npm run build`   | Genera el sitio estático en `dist/`           |
 | `npm run preview` | Sirve `dist/` para revisarlo antes de publicar |
@@ -41,7 +47,9 @@ src/
 ├─ ui/                Presentación con Astro (componentes, layout, estilos)
 │  └─ PortfolioPage.astro   Raíz de composición
 └─ pages/             Rutas: index.astro (es) y en/index.astro
-tests/                Vitest para domain y application
+tests/
+├─ domain/, application/   Tests unitarios (Vitest)
+└─ e2e/                    Tests en navegador contra la web compilada (Playwright)
 ```
 
 ## Actualizar el contenido

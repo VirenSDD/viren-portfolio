@@ -1,0 +1,18 @@
+{
+  "name": "viren-portfolio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": { "label": "Astro dev", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "npm ci && npx playwright install --with-deps chromium",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "astro-build.astro-vscode",
+        "vitest.explorer",
+        "ms-playwright.playwright"
+      ]
+    }
+  }
+}
