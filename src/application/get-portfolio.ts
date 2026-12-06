@@ -1,6 +1,7 @@
 import { yearsOfExperience } from '@domain/experience';
+import type { Link } from '@domain/link';
 import type { Locale } from '@domain/locale';
-import type { Link, Project } from '@domain/portfolio';
+import type { Project } from '@domain/project';
 import type { YearMonth } from '@domain/year-month';
 import type { PortfolioRepository } from './portfolio-repository';
 

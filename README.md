@@ -34,10 +34,12 @@ Las dependencias van siempre hacia dentro: `ui → application → domain`. `inf
 ```
 src/
 ├─ domain/            Modelo puro, sin frameworks
-│  ├─ portfolio.ts      Entidades: Profile, Job, Project, Thesis, Education…
+│  ├─ portfolio.ts      Agregado raíz: reúne todas las entidades
+│  ├─ profile.ts, job.ts, article.ts, thesis.ts, project.ts…   Una entidad por fichero
 │  ├─ year-month.ts     Valor año-mes con validación
 │  ├─ experience.ts     Regla: años completos de experiencia
-│  └─ locale.ts         Idiomas y tipo Localized<T>
+│  ├─ locale.ts         Idiomas del sitio
+│  └─ localized-text.ts LocalizedText y LocalizedTextList: textos en todos los idiomas
 ├─ application/       Casos de uso
 │  ├─ portfolio-repository.ts   Puerto de lectura
 │  └─ get-portfolio.ts          Devuelve la vista de un idioma, lista para pintar
