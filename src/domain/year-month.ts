@@ -1,7 +1,6 @@
-/** Valor inmutable "año-mes" (p. ej. 2022-06). Las fechas de un CV no necesitan día. */
 export interface YearMonth {
   readonly year: number;
-  readonly month: number; // 1–12
+  readonly month: number;
 }
 
 export class InvalidYearMonthError extends Error {
@@ -23,6 +22,5 @@ export const yearMonth = (value: string): YearMonth => {
 export const yearMonthOf = (date: Date): YearMonth =>
   Object.freeze({ year: date.getFullYear(), month: date.getMonth() + 1 });
 
-/** Meses completos transcurridos entre dos año-mes (negativo si `to` es anterior). */
 export const monthsBetween = (from: YearMonth, to: YearMonth): number =>
   (to.year - from.year) * 12 + (to.month - from.month);

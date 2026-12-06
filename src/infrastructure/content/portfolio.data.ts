@@ -1,10 +1,6 @@
 import type { Portfolio } from '@domain/portfolio';
 import { yearMonth } from '@domain/year-month';
 
-/**
- * Tu información. Es el único fichero que tocas para actualizar el portfolio.
- * Fuentes: perfil de LinkedIn (dic. 2026), RIULL y repositorios públicos de GitHub.
- */
 export const portfolioData: Portfolio = {
   profile: {
     name: 'Viren',

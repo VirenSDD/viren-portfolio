@@ -6,8 +6,8 @@ describe('yearsOfExperience', () => {
   const start = yearMonth('2022-06');
 
   it('cuenta solo años completos', () => {
-    expect(yearsOfExperience(start, new Date(2026, 4, 31))).toBe(3); // mayo 2026
-    expect(yearsOfExperience(start, new Date(2026, 5, 1))).toBe(4); // junio 2026
+    expect(yearsOfExperience(start, new Date(2026, 4, 31))).toBe(3);
+    expect(yearsOfExperience(start, new Date(2026, 5, 1))).toBe(4);
     expect(yearsOfExperience(start, new Date(2026, 11, 5))).toBe(4);
   });
 

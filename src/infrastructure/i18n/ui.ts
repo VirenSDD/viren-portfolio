@@ -1,6 +1,5 @@
 import type { Locale } from '@domain/locale';
 
-/** Textos fijos de la interfaz. El tipo obliga a que ambos idiomas tengan las mismas claves. */
 const es = {
   'meta.description':
     'Viren Dhanwani, ingeniero de software. Backend con Python, TypeScript y Domain-Driven Design.',

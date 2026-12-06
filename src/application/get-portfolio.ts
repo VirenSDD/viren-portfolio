@@ -4,10 +4,6 @@ import type { Link, Project } from '@domain/portfolio';
 import type { YearMonth } from '@domain/year-month';
 import type { PortfolioRepository } from './portfolio-repository';
 
-/**
- * Vista del portfolio en un idioma: solo cadenas y números listos para pintar.
- * La interfaz no conoce `Localized`, ni fechas, ni reglas de negocio.
- */
 export interface LinkView {
   readonly label: string;
   readonly url: string;

@@ -2,10 +2,6 @@ import { defineConfig, devices } from '@playwright/test';
 
 const port = 4322;
 
-/**
- * Tests end-to-end contra la web compilada (`dist/`), no contra el servidor
- * de desarrollo: así se prueba exactamente lo que se despliega.
- */
 export default defineConfig({
   testDir: 'tests/e2e',
   forbidOnly: !!process.env['CI'],

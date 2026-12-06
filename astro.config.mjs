@@ -1,8 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 
-// SITE_URL y BASE_PATH permiten desplegar en cualquier hosting sin tocar código
-// (p. ej. BASE_PATH=/viren-portfolio en GitHub Pages de proyecto).
 export default defineConfig({
   site: process.env.SITE_URL ?? 'https://example.com',
   base: process.env.BASE_PATH ?? '/',

@@ -1,7 +1,6 @@
 import type { Locale, Localized } from './locale';
 import type { YearMonth } from './year-month';
 
-/** Modelo del portfolio, independiente de cómo se guarda o se pinta. */
 
 export interface Link {
   readonly label: Localized;
@@ -13,7 +12,6 @@ export interface Profile {
   readonly fullName: string;
   readonly role: Localized;
   readonly location: string;
-  /** Primer empleo: de aquí salen los años de experiencia. */
   readonly careerStart: YearMonth;
   readonly summary: Localized<readonly string[]>;
 }
@@ -24,7 +22,7 @@ export interface Job {
   readonly role: Localized;
   readonly location: string;
   readonly start: YearMonth;
-  readonly end?: YearMonth; // sin fin = puesto actual
+  readonly end?: YearMonth;
   readonly highlights: Localized<readonly string[]>;
   readonly stack: readonly string[];
 }
@@ -52,13 +50,13 @@ export interface Thesis {
 }
 
 export interface Article {
-  readonly title: string; // título original, en el idioma en que se publicó
+  readonly title: string;
   readonly language: Locale;
-  readonly publishedIn: Localized; // medio, p. ej. «Blog de Acid Tango»
+  readonly publishedIn: Localized;
   readonly date: YearMonth;
   readonly url: string;
   readonly summary: Localized;
-  readonly links: readonly Link[]; // material relacionado (código, slides…)
+  readonly links: readonly Link[];
 }
 
 export interface Education {
