@@ -13,6 +13,7 @@ import Projects from './components/Projects.astro';
 import Education from './components/Education.astro';
 import Contact from './components/Contact.astro';
 import Footer from './components/Footer.astro';
+import Motif from './components/Motif.astro';
 
 interface Props {
   locale: Locale;
@@ -28,12 +29,19 @@ const title = `${view.profile.name} Dhanwani · ${view.profile.role}`;
   <a class="skip-link" href="#main">{t['nav.skip']}</a>
   <Header locale={locale} t={t} />
   <main id="main">
+    <Motif name="mandala" side="right" top="1rem" />
     <Hero view={view} t={t} />
+    <Motif name="teide" side="left" top="2rem" />
     <About view={view} t={t} />
+    <Motif name="diya" side="right" top="4rem" />
     <Experience view={view} t={t} />
+    <Motif name="mago" side="left" top="3rem" />
     <Articles view={view} t={t} />
+    <Motif name="peacock" side="right" top="3rem" />
     <Projects view={view} t={t} />
+    <Motif name="loto" side="right" top="3rem" />
     <Education view={view} t={t} />
+    <Motif name="cruzDeMayo" side="left" top="2rem" />
     <Contact view={view} t={t} />
   </main>
   <Footer view={view} t={t} />

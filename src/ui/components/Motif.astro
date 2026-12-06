@@ -1,0 +1,199 @@
+---
+import { motifs, type MotifName } from '../motifs/motifs';
+
+interface Props {
+  name: MotifName;
+  side: 'left' | 'right';
+  top?: string;
+}
+
+const { name, side, top = '0' } = Astro.props;
+const { layers } = motifs[name];
+---
+
+<div class="motif-anchor" aria-hidden="true">
+  <svg
+    class:list={['motif', side]}
+    style={`--n: ${layers.length}; top: ${top}`}
+    viewBox="-100 -100 200 200"
+    data-motif={name}
+    focusable="false"
+  >
+    {
+      layers.map((paths, i) => (
+        <g style={`--i: ${i}`}>
+          {paths.map((d) => (
+            <path d={d} pathLength="1" />
+          ))}
+        </g>
+      ))
+    }
+  </svg>
+</div>
+
+<style>
+  .motif-anchor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    overflow-x: clip;
+  }
+
+  .motif {
+    --size: clamp(15rem, 34vw, 30rem);
+    --p: 1;
+    position: absolute;
+    z-index: -1;
+    width: var(--size);
+    height: var(--size);
+    overflow: visible;
+    color: var(--brand);
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  :global(.js) .motif {
+    --p: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .motif {
+      --p: 1;
+    }
+  }
+
+  .right {
+    right: calc(var(--size) * -0.28);
+  }
+
+  .left {
+    left: calc(var(--size) * -0.28);
+  }
+
+  .motif path {
+    --l: clamp(0, calc(var(--p) * var(--n) - var(--i)), 1);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - var(--l));
+    opacity: calc(var(--l) * 40);
+  }
+
+  @media (max-width: 52rem) {
+    .motif {
+      --size: clamp(14rem, 62vw, 22rem);
+      opacity: 0.14;
+    }
+
+    .right {
+      right: calc(var(--size) * -0.3);
+    }
+
+    .left {
+      left: calc(var(--size) * -0.3);
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .motif {
+      opacity: 0.3;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) and (max-width: 52rem) {
+    .motif {
+      opacity: 0.24;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .motif {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const START = 1;
+  const END = 0.5;
+  const INTRO_MS = 4500;
+  const FOLLOW_SECONDS = 0.5;
+  const MAX_SPEED = 0.45;
+
+  const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motifs = [...document.querySelectorAll<SVGSVGElement>('svg[data-motif]')];
+
+  if (!reduceMotion && motifs.length > 0) {
+    const shown = new Map<SVGSVGElement, number>(motifs.map((m) => [m, 0]));
+    const visible = new Set<SVGSVGElement>();
+    const settling = new Set<SVGSVGElement>();
+    const introStart = performance.now();
+    let last = introStart;
+    let frame = 0;
+
+    const opening = window.scrollY < 1 ? motifs[0] : undefined;
+
+    const target = (motif: SVGSVGElement, vh: number, intro: number) => {
+      if (motif === opening) return intro;
+      const rect = motif.getBoundingClientRect();
+      const remaining = document.documentElement.scrollHeight - vh - window.scrollY;
+      const endTop = Math.max(vh * END - rect.height / 2, rect.top - remaining);
+      const travel = vh * START - endTop;
+      const raw = travel > 0 ? (vh * START - rect.top) / travel : 1;
+      return Math.min(intro, 1, Math.max(0, raw));
+    };
+
+    const update = (now: number) => {
+      frame = 0;
+      const intro = easeInOut(Math.min(1, (now - introStart) / INTRO_MS));
+      const dt = (now - last) / 1000;
+      const follow = 1 - Math.exp(-dt / FOLLOW_SECONDS);
+      const maxStep = MAX_SPEED * dt;
+      last = now;
+      const vh = window.innerHeight;
+
+      for (const motif of new Set([...visible, ...settling])) {
+        const goal = target(motif, vh, intro);
+        const current = shown.get(motif) ?? 0;
+        const step = Math.max(-maxStep, Math.min(maxStep, (goal - current) * follow));
+        const next = Math.abs(goal - current) < 0.001 ? goal : current + step;
+        if (next !== current) {
+          shown.set(motif, next);
+          motif.style.setProperty('--p', next.toFixed(4));
+        }
+        if (next === goal && !visible.has(motif)) settling.delete(motif);
+        else if (next !== goal) settling.add(motif);
+      }
+
+      if (intro < 1 || settling.size > 0) schedule();
+    };
+
+    const schedule = () => {
+      if (!frame) {
+        last = Math.max(last, performance.now() - 50);
+        frame = requestAnimationFrame(update);
+      }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const motif = entry.target as SVGSVGElement;
+        if (entry.isIntersecting) visible.add(motif);
+        else visible.delete(motif);
+        settling.add(motif);
+      }
+      schedule();
+    });
+
+    for (const motif of motifs) observer.observe(motif);
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+  }
+</script>

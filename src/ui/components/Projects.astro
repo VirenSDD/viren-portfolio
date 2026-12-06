@@ -2,6 +2,7 @@
 import type { PortfolioView } from '@application/get-portfolio';
 import type { Dictionary } from '@infrastructure/i18n/ui';
 import Section from './Section.astro';
+import Motif from './Motif.astro';
 
 interface Props {
   view: PortfolioView;
@@ -43,6 +44,7 @@ const { thesis } = view;
     </ul>
   </article>
 
+  <Motif name="carnaval" side="left" top="-2rem" />
   <h3 class="eyebrow others-title">{t['projects.other']}</h3>
   <ul class="others">
     {
@@ -71,7 +73,7 @@ const { thesis } = view;
     gap: 1rem;
     padding: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
     border-radius: calc(var(--radius) * 2);
-    background: var(--surface-accent);
+    background: color-mix(in srgb, var(--surface-accent) 80%, transparent);
   }
 
   .thesis h3 {
@@ -110,7 +112,7 @@ const { thesis } = view;
     gap: 0.375rem;
     padding: 1.25rem;
     border-radius: var(--radius);
-    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
   }
 
   .part-name {
