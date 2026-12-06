@@ -63,6 +63,10 @@ Todo está en `src/infrastructure/content/portfolio.data.ts`. Cada texto es `{ e
 - `SITE_URL`: dominio final, p. ej. `https://virendhanwani.dev`. Se usa en el canonical y en los enlaces entre idiomas.
 - `BASE_PATH`: solo si el sitio vive en una subcarpeta, p. ej. `/viren-portfolio` en GitHub Pages de proyecto.
 
+La web está publicada en **https://virendhanwani.com** con GitHub Pages. El workflow `.github/workflows/deploy.yml` comprueba tipos, pasa los tests unitarios y E2E, compila y despliega en cada push a `main`; en las pull requests solo comprueba. El dominio se configura en *Settings → Pages* del repo y en el DNS (Cloudflare, registros en modo *DNS only*).
+
+Otras opciones de hosting:
+
 | Hosting          | Configuración                                                                 |
 | ---------------- | ----------------------------------------------------------------------------- |
 | GitHub Pages     | Action oficial `withastro/action`; `BASE_PATH=/<repo>` salvo en `<usuario>.github.io` |
