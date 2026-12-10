@@ -148,13 +148,13 @@ export const portfolioData: Portfolio = {
       links: [{ label: { es: 'Código', en: 'Code' }, url: 'https://github.com/VirenSDD/gazedot' }],
     },
     {
-      name: 'WhatsApp Wrapped',
+      name: 'Chat Wrapped',
       description: {
-        es: 'Estadísticas y tarjetas resumen para compartir a partir de chats exportados de WhatsApp.',
-        en: 'Stats and shareable summary cards from exported WhatsApp chats.',
+        es: 'Estadísticas y tarjetas resumen para compartir a partir de chats exportados de WhatsApp y Telegram.',
+        en: 'Stats and shareable summary cards from exported WhatsApp and Telegram chats.',
       },
       stack: ['Python', 'FastAPI', 'NiceGUI', 'Docker'],
-      links: [{ label: { es: 'Código', en: 'Code' }, url: 'https://github.com/VirenSDD/WhatsApp-wrapped' }],
+      links: [{ label: { es: 'Código', en: 'Code' }, url: 'https://github.com/VirenSDD/chat-wrapped' }],
     },
     {
       name: 'Rocinante',
